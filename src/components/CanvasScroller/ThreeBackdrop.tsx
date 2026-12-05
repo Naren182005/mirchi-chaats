@@ -8,11 +8,11 @@ interface ThreeBackdropProps {
   scrollProgress: MotionValue<number>;
 }
 
-// Keep the entire scroll stage in signature Mirchi Chaats golden-yellow with warm 3D bokeh & spice sparkles
+// Clean pure white 3D scroll stage with subtle warm spice & golden-amber 3D bokeh particles
 const PALETTE_STOPS = [
-  { t: 0.0, bg: "#E0AE34", p1: "#FFF3B0", p2: "#DC2626", p3: "#FEF08A" },
-  { t: 0.5, bg: "#E0AE34", p1: "#FFE066", p2: "#EA580C", p3: "#FFF8DC" },
-  { t: 1.0, bg: "#E0AE34", p1: "#FFF3B0", p2: "#DC2626", p3: "#FEF08A" },
+  { t: 0.0, bg: "#FFFFFF", p1: "#F59E0B", p2: "#DC2626", p3: "#FDE047" },
+  { t: 0.5, bg: "#FFFFFF", p1: "#F59E0B", p2: "#DC2626", p3: "#FBBF24" },
+  { t: 1.0, bg: "#FFFFFF", p1: "#F59E0B", p2: "#DC2626", p3: "#FDE047" },
 ];
 
 function lerpPalette(t: number) {
@@ -101,12 +101,12 @@ export const ThreeBackdrop: React.FC<ThreeBackdropProps> = ({ scrollProgress }) 
     geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
     const mat = new THREE.PointsMaterial({
-      size: 0.95,
+      size: 0.85,
       map: spriteTex,
       vertexColors: true,
       transparent: true,
-      opacity: 0.85,
-      blending: THREE.AdditiveBlending,
+      opacity: 0.35,
+      blending: THREE.NormalBlending,
       depthWrite: false,
     });
 
@@ -127,12 +127,12 @@ export const ThreeBackdrop: React.FC<ThreeBackdropProps> = ({ scrollProgress }) 
     accGeo.setAttribute("color", new THREE.BufferAttribute(accCol, 3));
 
     const accMat = new THREE.PointsMaterial({
-      size: 0.45,
+      size: 0.4,
       map: spriteTex,
       vertexColors: true,
       transparent: true,
-      opacity: 0.95,
-      blending: THREE.AdditiveBlending,
+      opacity: 0.45,
+      blending: THREE.NormalBlending,
       depthWrite: false,
     });
     const accentPoints = new THREE.Points(accGeo, accMat);
