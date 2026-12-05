@@ -1,0 +1,71 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# testing
+/coverage
+
+# next.js & build outputs
+/.next/
+/out/
+/build
+/dist
+/.turbo
+
+# misc & OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*.pem
+
+# debug & logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# IDE & Editor settings
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# raw source assets & archives
+/image/
+/images/
+/asserts/
+/intro_asserts/
+/hargi/
+naren portfolio/
+zip/
+*.zip
+ezgif-44926d411c835299-png-split/
+
+# temporary sequence & test files
+test*.jpg
+test*.webp
+temp_*.jpg
+public/sequence/ezgif-*.jpg
