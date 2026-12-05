@@ -11,22 +11,17 @@ import { CinematicScroll } from "@/components/lightswind/cinematic-scroll";
 
 export default function HomePage() {
   const heroFramePaths = useMemo(() => {
-    const intro = Array.from({ length: 31 }, (_, i) => {
+    return Array.from({ length: 200 }, (_, i) => {
       const padded = String(i + 1).padStart(4, "0");
-      return `/intro_sequence/frame_${padded}.jpg`;
+      return `/sequence/frame_${padded}.jpg`;
     });
-    const food = Array.from({ length: 68 }, (_, i) => {
-      const padded = String(i + 22).padStart(4, "0");
-      return `/sequence/frame_${padded}.png`;
-    });
-    return [...intro, ...food];
   }, []);
 
   return (
     <>
       <CinematicScroll accentColor="#DC2626" blurMax={20} blurSize={80}>
         <div className="w-full pt-20 bg-white">
-          {/* Section 1: 3D Scrollytelling Hero Canvas (36 Intro Frames + 68 Food Frames = 104 Frames) */}
+          {/* Section 1: 3D Scrollytelling Hero Canvas (200 Frames from main-assert) */}
           <section id="home" className="relative w-full">
             <ScrollyCanvas framePaths={heroFramePaths} />
           </section>

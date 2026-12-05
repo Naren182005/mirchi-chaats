@@ -27,14 +27,14 @@ export const Contact3D: React.FC = () => {
 
   const flowingMenuItems = [
     {
-      link: `tel:+91${MIRCHI_BRAND.phones[2]}`,
+      link: `tel:+91${MIRCHI_BRAND.primaryPhone}`,
       text: "Call Town Hall Store",
-      image: "/sequence/frame_0001.png",
+      image: "/sequence/frame_0001.jpg",
     },
     {
       link: `https://wa.me/${MIRCHI_BRAND.primaryWhatsapp}`,
       text: "WhatsApp Direct Order",
-      image: "/sequence/frame_0048.png",
+      image: "/sequence/frame_0200.jpg",
     },
     {
       link: "#menu",
@@ -45,7 +45,7 @@ export const Contact3D: React.FC = () => {
     {
       link: "#franchise",
       text: "Franchise Partnerships",
-      image: "/sequence/frame_0095.png",
+      image: "/sequence/frame_0100.jpg",
     },
   ];
 

@@ -71,11 +71,11 @@ export const Footer3D: React.FC = () => {
               </a>
 
               <a
-                href={`tel:+91${MIRCHI_BRAND.phones[2]}`}
+                href={`tel:+91${MIRCHI_BRAND.primaryPhone}`}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#FFDE00] hover:bg-[#FACC15] text-[#1E0B0E] font-black text-xs sm:text-sm transition-all"
               >
                 <Phone className="w-4 h-4 text-[#DC2626]" />
-                <span>+91 {MIRCHI_BRAND.phones[2]}</span>
+                <span>+91 {MIRCHI_BRAND.primaryPhone}</span>
               </a>
             </div>
           </div>

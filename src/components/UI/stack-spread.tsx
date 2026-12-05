@@ -20,12 +20,12 @@ const DEFAULT_CARDS: StackSpreadCard[] = [
     item: {
       src: "https://images.openai.com/static-rsc-4/zbgHEt20lOJNdwZV1GZo6i26Bs4q-WzDeO2OLrHfeu4rWzBWJ651X2MPbPgrdQOi5Pj7sb4fJGTNU_qKjPk1bddmf9peCt7I3JFeCsmbqRYVqQVk-a9zcmgU7A-7hDoXR3aYRMniE4LbWLw3vk6TZ_SDhtrIqHaaZ0Mg6QvXb7I?purpose=inline",
       alt: "Hot & Tangy Masala Puri",
-      label: "Masala Puri • ₹60",
+      label: "Masala Puri",
     },
     stackOffset: { x: -8, y: -10 },
     stackRotate: -18,
     target: { x: -34, y: -31, rotate: -6, scale: 1.0, w: 19, h: 24 },
-    targetSm: { x: -22, y: -40 },
+    targetSm: { x: -24, y: -36 },
     z: 2,
   },
   // 2: Top-centre Cheese Pav Bhaji
@@ -33,12 +33,12 @@ const DEFAULT_CARDS: StackSpreadCard[] = [
     item: {
       src: "https://images.openai.com/static-rsc-4/HPensU6zquhlb9IrM8Wv9Oryen1woJndCyq7Ts1Qa4FK6Mn6vabc7-yei3l9EIRTZ-tG0-I930349OCSax8pWvNPlP9ujXWTcm4ZegiHPIJzIgRtJXwHBiy5U5CIv8E1TntvxycAKpbt22NE1esju8vfXicytXDL5sNLQVoH6y0?purpose=inline",
       alt: "Melted Cheese Pav Bhaji",
-      label: "Cheese Pav Bhaji • ₹130",
+      label: "Cheese Pav Bhaji",
     },
     stackOffset: { x: 1, y: -10 },
     stackRotate: -2,
     target: { x: 0, y: -36, rotate: 0, scale: 1.0, w: 19, h: 24 },
-    targetSm: { x: 22, y: -40 },
+    targetSm: { x: 24, y: -36 },
     z: 5,
   },
   // 3: Top-right Bhel Puri (Masala Style)
@@ -46,12 +46,12 @@ const DEFAULT_CARDS: StackSpreadCard[] = [
     item: {
       src: "https://images.openai.com/static-rsc-4/zS5mF32eGty82AtN4FAmwn7ovdm_5QPp_Xywc8BviIZlhF5AtfaQUVChyUx_TnqeBXLmVknm0ZIhzLL_CGIWkr0sLryOHMTI0EDTb9_1scWhm0maFxEJB2tY57ikSQ7K8HweHzuJW8-o854_UctvWpa1BJxmGRrXViXm6f7bJLA?purpose=inline",
       alt: "Masala-Tossed Bhel Puri (No Chutney)",
-      label: "Bhel Puri (Masala Style) • ₹60",
+      label: "Bhel Puri (Masala Style)",
     },
     stackOffset: { x: 14, y: -10 },
     stackRotate: 20,
     target: { x: 34, y: -31, rotate: 6, scale: 1.0, w: 19, h: 24 },
-    targetSm: { x: -22, y: -19 },
+    targetSm: { x: -24, y: -20 },
     z: 3,
   },
   // 4: Mid-left Dahi Puri
@@ -59,48 +59,48 @@ const DEFAULT_CARDS: StackSpreadCard[] = [
     item: {
       src: "https://images.openai.com/static-rsc-4/3ClQZXom6eESBFwKpadcNlScM6kt2nUlGLp5kh4UJ3hQsQ0UoMuIJdRN1rIAIFidRbQt4yIF2ASn5_KXM4iX4o5pRDCMy7oou3Jep5tebqIdB5sVPk5oT1XrLsv0OV6hp0eDzmRj9t6VPHIWRReH67gRFgvcm8VRYvmEAFGbnjU?purpose=inline",
       alt: "Chilled Creamy Dahi Puri",
-      label: "Dahi Puri • ₹80",
+      label: "Dahi Puri",
     },
     stackOffset: { x: -16, y: 0 },
     stackRotate: -4,
     target: { x: -39, y: 0, rotate: -3, scale: 1.0, w: 19, h: 24 },
-    targetSm: { x: 22, y: -19 },
+    targetSm: { x: 24, y: -20 },
     z: 4,
   },
   // 5: Mid-right Pani Puri (Mint Splash)
   {
-    item: { src: "/sequence/frame_0060.png", alt: "Spicy Mint Pani Puri", label: "Pani Puri • ₹60" },
+    item: { src: "/sequence/frame_0200.jpg", alt: "Spicy Mint Pani Puri", label: "Pani Puri" },
     stackOffset: { x: 18, y: 1 },
     stackRotate: 6,
     target: { x: 39, y: 0, rotate: 3, scale: 1.0, w: 19, h: 24 },
-    targetSm: { x: -22, y: 20 },
+    targetSm: { x: -24, y: 20 },
     z: 6,
   },
   // 6: Bottom-left Classic Butter Pav Bhaji
   {
-    item: { src: "/sequence/frame_0035.png", alt: "Classic Butter Pav Bhaji", label: "Butter Pav Bhaji • ₹100" },
+    item: { src: "/sequence/frame_0100.jpg", alt: "Classic Butter Pav Bhaji", label: "Butter Pav Bhaji" },
     stackOffset: { x: -6, y: 10 },
     stackRotate: 6,
     target: { x: -34, y: 31, rotate: -5, scale: 1.0, w: 19, h: 24 },
-    targetSm: { x: 22, y: 20 },
+    targetSm: { x: 24, y: 20 },
     z: 7,
   },
   // 7: Bottom-centre Mirchi Spl Spicy Chaat
   {
-    item: { src: "/sequence/frame_0040.png", alt: "Mirchi Spl Spicy Chaat", label: "Mirchi Spl Spicy • ₹60" },
+    item: { src: "/sequence/frame_0150.jpg", alt: "Mirchi Spl Spicy Chaat", label: "Mirchi Spl Spicy" },
     stackOffset: { x: 4, y: 10 },
     stackRotate: -2,
     target: { x: 0, y: 36, rotate: 0, scale: 1.0, w: 19, h: 24 },
-    targetSm: { x: -22, y: 40 },
+    targetSm: { x: -24, y: 36 },
     z: 8,
   },
   // 8: Bottom-right Sev Puri & Papdi
   {
-    item: { src: "/sequence/frame_0048.png", alt: "Crispy Sev Puri", label: "Sev Puri • ₹65" },
+    item: { src: "/sequence/frame_0050.jpg", alt: "Crispy Sev Puri", label: "Sev Puri" },
     stackOffset: { x: 16, y: 12 },
     stackRotate: -7,
     target: { x: 34, y: 31, rotate: 5, scale: 1.0, w: 19, h: 24 },
-    targetSm: { x: 22, y: 40 },
+    targetSm: { x: 24, y: 36 },
     z: 9,
   },
 ];
@@ -132,8 +132,8 @@ const RESPONSIVE = {
   small: {
     scale: 0.72,
     small: true,
-    colX: 22,
-    card: { w: 40, h: 20 },
+    colX: 24,
+    card: { w: 38, h: 13 },
   },
 };
 
@@ -391,7 +391,7 @@ export function StackSpreadStage({
       className="relative w-full"
       style={{ height: `${scrollLength}vh`, backgroundColor: bgColor }}
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      <div className="sticky top-20 h-[calc(100svh-5rem)] w-full overflow-hidden">
         {/* centre text */}
         <motion.div
           className="pointer-events-none absolute inset-0 z-[5] flex flex-col items-center justify-center px-6 text-center max-md:px-8"

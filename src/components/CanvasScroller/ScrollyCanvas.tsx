@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState, useCallback, createContext, useContext } from "react";
 import { useScroll, useMotionValueEvent, useSpring, MotionValue } from "framer-motion";
-import { ThreeBackdrop } from "./ThreeBackdrop";
 
 interface ScrollyContextType {
   scrollYProgress: MotionValue<number>;
@@ -35,7 +34,6 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
   const totalFrames = framePaths && framePaths.length > 0 ? framePaths.length : propTotalFrames;
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const featherCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
   const currentFrameRef = useRef<number>(0);
   const animationFrameIdRef = useRef<number | null>(null);
@@ -111,63 +109,30 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
     let offsetX = 0;
     let offsetY = 0;
 
-    if (canvasAspect < 1.1) {
-      // Portrait / Mobile view: Clear canvas so the Three.js 3D WebGL scene behind shines through,
-      // then draw the 16:9 frame with a smooth feathered top/bottom alpha mask (zero hard rectangle seam!)
-      ctx.clearRect(0, 0, w, h);
-
-      renderW = w;
-      renderH = Math.round(w / imgAspect);
-      offsetX = 0;
-      offsetY = Math.round((h - renderH) / 2);
-
-      if (!featherCanvasRef.current) {
-        featherCanvasRef.current = document.createElement("canvas");
-      }
-      const fc = featherCanvasRef.current;
-      if (fc.width !== renderW || fc.height !== renderH) {
-        fc.width = renderW;
-        fc.height = renderH;
-      }
-      const fctx = fc.getContext("2d");
-      if (fctx) {
-        fctx.clearRect(0, 0, renderW, renderH);
-        fctx.globalCompositeOperation = "source-over";
-        fctx.drawImage(img, 0, 0, imgW, imgH, 0, 0, renderW, renderH);
-
-        // Soft vertical feather mask on top & bottom 14% so it melts into the Three.js 3D world
-        fctx.globalCompositeOperation = "destination-in";
-        const maskGrad = fctx.createLinearGradient(0, 0, 0, renderH);
-        maskGrad.addColorStop(0, "rgba(0,0,0,0)");
-        maskGrad.addColorStop(0.14, "rgba(0,0,0,1)");
-        maskGrad.addColorStop(0.86, "rgba(0,0,0,1)");
-        maskGrad.addColorStop(1, "rgba(0,0,0,0)");
-        fctx.fillStyle = maskGrad;
-        fctx.fillRect(0, 0, renderW, renderH);
-        fctx.globalCompositeOperation = "source-over";
-
-        ctx.drawImage(fc, offsetX, offsetY);
+    if (canvasAspect <= 1.0) {
+      // Mobile / Portrait view: full-bleed cover matching 9:16 frame seamlessly
+      if (canvasAspect > imgAspect) {
+        renderW = w;
+        renderH = w / imgAspect;
+        offsetY = (h - renderH) / 2;
       } else {
-        ctx.drawImage(img, 0, 0, imgW, imgH, offsetX, offsetY, renderW, renderH);
+        renderH = h;
+        renderW = h * imgAspect;
+        offsetX = (w - renderW) / 2;
       }
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, imgW, imgH, offsetX, offsetY, renderW, renderH);
       return;
-    } else if (canvasAspect > imgAspect) {
-      // Landscape wider than image: scale to canvas width
-      renderW = w;
-      renderH = w / imgAspect;
-      offsetY = (h - renderH) / 2;
-    } else {
-      // Landscape taller than image: scale to canvas height
-      renderH = h;
-      renderW = h * imgAspect;
-      offsetX = (w - renderW) / 2;
     }
 
-    if (renderW < w || renderH < h || offsetX > 0 || offsetY > 0) {
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, w, h);
-    }
+    // Desktop / Landscape view: fit full 9:16 vertical frame height cleanly without vertical crop
+    renderH = h;
+    renderW = h * imgAspect;
+    offsetX = (w - renderW) / 2;
+    offsetY = 0;
 
+    ctx.fillStyle = "#160C07";
+    ctx.fillRect(0, 0, w, h);
     ctx.drawImage(img, 0, 0, imgW, imgH, offsetX, offsetY, renderW, renderH);
   };
 
@@ -177,8 +142,8 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
     if (!canvas) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const displayWidth = window.innerWidth;
-    const displayHeight = window.innerHeight;
+    const displayWidth = canvas.parentElement?.clientWidth || window.innerWidth;
+    const displayHeight = canvas.parentElement?.clientHeight || window.innerHeight;
 
     if (canvas.width !== displayWidth * dpr || canvas.height !== displayHeight * dpr) {
       canvas.width = displayWidth * dpr;
@@ -286,18 +251,14 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
     <div
       ref={containerRef}
       id="hero"
-      className="relative h-[520vh] md:h-[760vh] w-full bg-white"
+      className="relative h-[650vh] md:h-[750vh] w-full bg-white"
     >
-      {/* Sticky viewport frame */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-white">
-        {/* Live Three.js 3D Particle & Color-Matched WebGL Stage for Mobile Portrait */}
-        <ThreeBackdrop scrollProgress={smoothProgress} />
-
+      {/* Sticky viewport frame — full-bleed below the h-20 navbar with zero empty space */}
+      <div className="sticky top-20 h-[calc(100svh-5rem)] w-full overflow-hidden">
         <canvas
           ref={canvasRef}
-          className="relative z-[1] block h-full w-full"
+          className="relative z-[1] block h-full w-full object-cover"
           style={{
-            backgroundColor: "transparent",
             opacity: isFirstFrameLoaded ? 1 : 0.4,
             transition: "opacity 0.6s ease-out",
           }}

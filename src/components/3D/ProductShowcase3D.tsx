@@ -61,7 +61,7 @@ export const ProductShowcase3D: React.FC = () => {
             </button>
 
             <a
-              href={`tel:+91${MIRCHI_BRAND.phones[2]}`}
+              href={`tel:+91${MIRCHI_BRAND.primaryPhone}`}
               className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#FFDE00] hover:bg-[#FACC15] text-[#1E0B0E] font-black text-xs sm:text-sm border-2 border-[#1E0B0E] transition"
             >
               <Phone className="w-4 h-4 text-[#DC2626]" />

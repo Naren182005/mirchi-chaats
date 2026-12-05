@@ -31,7 +31,8 @@ export const MIRCHI_BRAND = {
   fullAddress: "29-525, Vysial Street, Town Hall, Coimbatore, Tamil Nadu 641001, India",
   googleRating: "4.3",
   googleReviewsCount: 502,
-  primaryWhatsapp: "919597400881",
+  primaryWhatsapp: "919994147744",
+  primaryPhone: "9994147744",
   phones: ["9994367744", "9994147744", "9597400881"],
   colors: {
     primaryYellow: "#FFDE00",
